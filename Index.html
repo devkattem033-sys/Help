@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Civil Administration System</title>
+
+  <!-- CSS file -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="container header-flex">
+    <div>
+      <h1>Civil Administration System</h1>
+      <div class="muted">Register, login, complaints, authority & admin views.</div>
+    </div>
+    <div class="right">
+      <nav id="topnav"></nav>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+  <section class="card" id="home">
+    <h2>Welcome</h2>
+    <p>
+      User registration with unique ID, staff complaint upload (image + description + GPS),
+      authority assignment, complaint tracking, authority status updates and admin management.
+    </p>
+    <div class="flex">
+      <button onclick="show('register')">Register</button>
+      <button onclick="show('login')">Login</button>
+      <button onclick="show('complaints')">View Complaints</button>
+    </div>
+  </section>
+
+  <!-- REGISTER -->
+  <section class="card" id="register" style="display:none">
+    <h2>Register</h2>
+    <form id="registerForm">
+      <div class="row">
+        <div class="flex-1">
+          <label>Name</label>
+          <input type="text" id="regName" required />
+        </div>
+        <div class="w-220">
+          <label>Role</label>
+          <select id="regRole">
+            <option value="user">User</option>
+            <option value="staff">Staff</option>
+            <option value="authority">Authority</option>
+            <option value="admin">Admin</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row mt">
+        <div class="flex-1">
+          <label>Email</label>
+          <input type="email" id="regEmail" required />
+        </div>
+        <div class="w-220">
+          <label>Password</label>
+          <input type="password" id="regPass" required />
+        </div>
+      </div>
+
+      <div class="controls">
+        <input type="submit" value="Create Account">
+      </div>
+    </form>
+  </section>
+
+  <!-- LOGIN -->
+  <section class="card" id="login" style="display:none">
+    <h2>Login</h2>
+    <form id="loginForm">
+      <div class="row">
+        <div class="flex-1">
+          <label>Email</label>
+          <input type="email" id="loginEmail" required />
+        </div>
+        <div class="w-220">
+          <label>Password</label>
+          <input type="password" id="loginPass" required />
+        </div>
+      </div>
+
+      <label>Login As</label>
+      <select id="loginRole">
+        <option value="user">User</option>
+        <option value="staff">Staff</option>
+        <option value="authority">Authority</option>
+        <option value="admin">Admin</option>
+      </select>
+
+      <div class="controls">
+        <input type="submit" value="Login">
+        <button type="button" onclick="logout()">Logout</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- STAFF -->
+  <section class="card" id="staffPanel" style="display:none">
+    <h2>Staff — Register Complaint</h2>
+    <form id="complainForm">
+      <label>Attach Image</label>
+      <input type="file" id="compImage" accept="image/*">
+      <div id="imgPreview"></div>
+
+      <label>Description</label>
+      <textarea id="compDesc" required></textarea>
+
+      <div class="row">
+        <div class="flex-1">
+          <label>Authority</label>
+          <select id="compAuthority"></select>
+        </div>
+        <div class="w-220">
+          <label>GPS</label>
+          <input type="text" id="compGPS" readonly>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button type="button" onclick="getGPS()">Get GPS</button>
+        <input type="submit" value="Submit Complaint">
+      </div>
+    </form>
+  </section>
+
+  <!-- COMPLAINTS -->
+  <section class="card" id="complaints" style="display:none">
+    <h2>All Complaints</h2>
+    <div id="complaintsList" class="list"></div>
+  </section>
+
+  <!-- AUTHORITY -->
+  <section class="card" id="authorityPanel" style="display:none">
+    <h2>Authority Dashboard</h2>
+    <input type="text" id="authName" readonly>
+    <input type="date" id="authLeave">
+    <button onclick="updateAuthorityInfo()">Update</button>
+    <div id="assignedList" class="list"></div>
+  </section>
+
+  <!-- ADMIN -->
+  <section class="card" id="adminPanel" style="display:none">
+    <h2>Admin — Manage Authorities</h2>
+    <form id="addAuth">
+      <input type="text" id="newAuthName" placeholder="Authority Name" required>
+      <input type="text" id="newAuthCode" placeholder="Code" required>
+      <input type="submit" value="Add Authority">
+    </form>
+    <div id="authList" class="list"></div>
+  </section>
+
+</main>
+
+<!-- JavaScript file -->
+<script src="script.js"></script>
+</body>
+</html>

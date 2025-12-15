@@ -1,0 +1,83 @@
+:root { --accent:#0066cc; --muted:#666; }
+
+body {
+  font-family: Inter, system-ui, Arial, sans-serif;
+  margin: 0;
+  background: #f5f7fb;
+}
+
+header {
+  background: linear-gradient(90deg,#fff,#eef6ff);
+  padding: 14px 20px;
+}
+
+.container {
+  max-width: 980px;
+  margin: auto;
+  padding: 16px;
+}
+
+.header-flex {
+  display: flex;
+  align-items: center;
+}
+
+.right { margin-left: auto; }
+
+button, input[type=submit] {
+  background: var(--accent);
+  color: white;
+  border: 0;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 16px;
+  margin-top: 16px;
+}
+
+.row {
+  display: flex;
+  gap: 12px;
+}
+
+.flex { display: flex; gap: 10px; }
+
+.flex-1 { flex: 1; }
+
+.w-220 { width: 220px; }
+
+.muted { color: var(--muted); }
+
+textarea {
+  width: 100%;
+  min-height: 100px;
+}
+
+input, select {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+}
+
+.list .item {
+  border: 1px solid #eee;
+  padding: 12px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+}
+
+.preview {
+  max-width: 160px;
+  margin-top: 8px;
+  border-radius: 8px;
+}
+
+@media (max-width:680px) {
+  .row { flex-direction: column; }
+}
